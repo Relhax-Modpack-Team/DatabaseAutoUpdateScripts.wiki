@@ -17,6 +17,25 @@ Saves the database from a string path
 
 
 
+## Database package property tasks
+
+### `update_package_property`
+Update a property of a package, like a package's version. The old value is stored in the macro name `old_package_property_value`
+#### Task arguments
+- `PropertyName`: The name of the property to update.
+- `PropertyValue`: The value to update the property with.
+- `TargetPackageUID`: The target package to have the property updated on. By default, it is "this", meaning the package that is attached to this sequence. But you can update a property of any package (where that property exists).
+
+### `retrieve_package_property`
+Get a property value from a package, or an index of a property array of a package, and save it into a macro for later usage.
+#### Task arguments
+- `PropertyName`: The name of the property to update.
+- `TargetPackageUID`: The target package to have the property updated on. By default, it is "this", meaning the package that is attached to this sequence. But you can update a property of any package (where that property exists).
+- `MacroSaveName`: The name of the macro to contain the value. If the macro already exists, it will be overwritten.
+- `PropertyIndex`: If the property to update is an array, the index of the element to retrieve to put into the macro.
+
+
+
 ## Database package transfer tasks
 
 ### Notes
@@ -106,7 +125,6 @@ Calculate the MD5 hash values of two files to compare them. If they are equal, i
 - `FileB`: The path to the second file.
 
 
-
 ## Other tasks
 
 ### `shell_exec`
@@ -114,28 +132,3 @@ Execute a command like you are in the cmd prompt. When the task returns, it will
 #### Task arguments
 - `Wd`: The word directory you want to run the command from.
 - `Cmd`: The command to execute.
-
-### `update_package_property`
-Update a property of a package, like a package's version. The old value is stored in the macro name `old_package_property_value`
-#### Task arguments
-- `PropertyName`: The name of the property to update.
-- `PropertyValue`: The value to update the property with.
-- `TargetPackageUID`: The target package to have the property updated on. By default, it is "this", meaning the package that is attached to this sequence. But you can update a property of any package (where that property exists).
-
-### `retrieve_package_property`
-Get a property value from a package, or an index of a property array of a package, and save it into a macro for later usage.
-#### Task arguments
-- `PropertyName`: The name of the property to update.
-- `TargetPackageUID`: The target package to have the property updated on. By default, it is "this", meaning the package that is attached to this sequence. But you can update a property of any package (where that property exists).
-- `MacroSaveName`: The name of the macro to contain the value. If the macro already exists, it will be overwritten.
-- `PropertyIndex`: If the property to update is an array, the index of the element to retrieve to put into the macro.
-
-### `macro_delete`
-Deletes a macro.
-#### Task arguments
-- `MacroName`: The name of the macro to delete.
-
-### `macro_create`
-Creates a macro. If the macro already exists, it will be overwritten.
-#### Task arguments
-- `MacroName`: The name of the macro to create.
