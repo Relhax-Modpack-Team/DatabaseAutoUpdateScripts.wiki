@@ -137,6 +137,17 @@ Creates a macro. If the macro already exists, it will be overwritten.
 #### Task arguments
 - `MacroName`: The name of the macro to create.
 
+
+## Import tasks
+
+### `import_task`
+Import a set of tasks from an xml document stored in this repository, using the root as the start of the url. For example, if you wanted to add tasks from the file `sample_task_template.xml`, in the folder `Task_templates` in the repo root, then the argument would be `Task_templates/sample_task_template.xml`.
+### Task arguments
+- `RepoUrlPath`: The relative path in the repository for downloading and importing the set of tasks. See the description above.
+
+### import_macro
+Import a set of macros from an xml document stored in this repository, using the root as the start of the url. For example, if you wanted to add tasks from the file `sample_macro_template.xml`, in the folder `Macro_templates` in the repo root, then the argument would be `Macro_templates/sample_macro_template.xml`.
+
 ## Other tasks
 
 ### `shell_exec`
