@@ -125,6 +125,18 @@ Calculate the MD5 hash values of two files to compare them. If they are equal, i
 - `FileB`: The path to the second file.
 
 
+
+## Macro tasks
+### `macro_delete`
+Deletes a macro.
+#### Task arguments
+- `MacroName`: The name of the macro to delete.
+
+### `macro_create`
+Creates a macro. If the macro already exists, it will be overwritten.
+#### Task arguments
+- `MacroName`: The name of the macro to create.
+
 ## Other tasks
 
 ### `shell_exec`
