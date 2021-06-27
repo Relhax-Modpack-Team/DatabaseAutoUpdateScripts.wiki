@@ -17,6 +17,8 @@ Saves the database from a string path
 #### Task arguments
 - `CustomDatabasePath`: The location to save the database xml to. If the file(s) already exist, they will be over-written.
 
+
+
 ## Database package transfer tasks
 
 ### Notes
@@ -34,6 +36,8 @@ Upload a new zip file of the package to which the sequence is designed for
 #### Task arguments
 - `FilePath`: The location to save the file to. If the *directory* to the location does not exist, it will be created. If the *file* already exists, it will be over-written
 - `ZipFileName`: The name of the zip file to use for the FTP location. If the file already exists, it will create a unique name for the file by adding to the end of the filename (filename_1.zip, filename_2.zip, etc.)
+
+
 
 ## Database downloading tasks
 
@@ -63,9 +67,13 @@ Use a web browser to navigate to a web page, allow all scripts to run to modify 
 - `WaitTimeMs`: This serves a dual purpose. First purose is to serve as a polling time to check if the document is loaded. The second purpose is to serve as a wait for after the document is loaded. This is because additional scripts may be loading after the page is initially loaded.
 - `WaitCounts`: Combined with `WaitTimeMs` to create a total wait time after document is initially loaded. total time ms = `WaitTimeMs` * `WaitCounts`
 
+
+
 ## Zip file tasks
 
-Soon tm
+Soon (tm)
+
+
 
 ## File tasks
 
@@ -75,6 +83,8 @@ Calculate the MD5 hash values of two files to compare them. If they are equal, i
 #### Task arguments
 - `FileA`: The path to the first file. Can be relative or absolute.
 - `FileB`: The path to the second file. Can be relative of absolute.
+
+
 
 ## Other tasks
 
