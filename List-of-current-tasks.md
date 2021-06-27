@@ -6,13 +6,11 @@
 - By default, the automation runner will load and save the database using the location in `AutomationRunnerSettings` at the start and end of a run.
 
 ### `load_database`
-#### Description
 Loads the database from a string path
 #### Task arguments
 - `CustomDatabasePath`: The location to the `database.xml` file. The other xml files are assumed to be in that same directory. The location can be relative or absolute.
 
 ### `save_database`
-#### Description
 Saves the database from a string path
 #### Task arguments
 - `CustomDatabasePath`: The location to save the database xml to. If the file(s) already exist, they will be over-written.
@@ -25,13 +23,11 @@ Saves the database from a string path
 - The FTP online folder used for the tasks is the one parsed from the database, in the `database.xml` file
 
 ### `package_download`
-#### Description
 Download the zip file of the package to which the sequence is designed for
 #### Task arguments
 - `FilePath`: The location to save the file to. If the *directory* to the location does not exist, it will be created. If the *file* already exists, it will be over-written
 
 ### `package_upload`
-#### Description
 Upload a new zip file of the package to which the sequence is designed for
 #### Task arguments
 - `FilePath`: The location to save the file to. If the *directory* to the location does not exist, it will be created. If the *file* already exists, it will be over-written
@@ -39,28 +35,25 @@ Upload a new zip file of the package to which the sequence is designed for
 
 
 
-## Database downloading tasks
+## Downloading tasks
 
 ### Notes
 - The `DownloadBrowserTask` uses the embedded internet explorer browser built into your OS. Depending on your OS version, it could be Microsoft Edge or Internet Explorer
 - The `DownloadBrowserTask` takes a while to run. If possible, try first with the `DownloadHtmlTask` and see if what you want to parse is located in there.
 
 ### `download_static`
-#### Description
 Download a file from a static URL
 #### Task arguments
 - `Url`: The url to download from
-- `DestinationPath`: The destination of where to download the file to. Path can be relative or absolute. If the path to the file doesn't exist, then it will be created
+- `DestinationPath`: The destination of where to download the file to. If the path to the file doesn't exist, then it will be created
 
 ### `download_html`
-#### Description
 Download the raw (non-script parsed) html page of the website, and get a download url from an HtmlPath search. Then downloads that file.
 #### Task arguments
 - See `download_static` for previous args.
 - `HtmlPath`: The xpath-like search command for the html document. Note these can be tested/created in the HtmlPath tool.
 
 ### `download_browser`
-#### Description
 Use a web browser to navigate to a web page, allow all scripts to run to modify and parse html, then get a download url from an HtmlPath search. Then download that file.
 #### Task arguments
 - See `download_html` for previous args.
@@ -77,20 +70,72 @@ Soon (tm)
 
 ## File tasks
 
+### Notes
+- If for some reason you're trying to move a file across physical volumes, the `file_move` command *will not work!*. At that point, you must use a combination of the file_copy and file_delete tasks.
+
+### `file_copy`
+Copy a file from a source to a destination. It will preserve file metadata (access, last modified, etc.)
+#### Task arguments
+- `SourceFilePath`: The path to the source file.
+- `DestinationFilePath: The path to the destination file.
+
+### `file_move` Move a file on a single volume. It will preserve the file metadata. Can also be used for renaming a file.
+#### Task arguments
+- `SourceFilePath`: The path to the source file.
+- `DestinationFilePath: The path to the destination file.
+
+### `file_delete`
+Delete a file. Simple as that.
+#### Task arguments
+- `SourceFilePath`: The path to the file to delete.
+
+### `compare_start`
+Start a file comparison session. Any previous compare statistics will be over-written.
+#### Task arguments
+None
+
+### `compare_end`
+End a file comparison session. The application will list out all comparisons, their file paths and hashes, for sides an and b. It there are 0 comparisons, it will issue an error. If there are 0 _difference_ comparisons, it will stop the automation run at this task, but not report an error code (the files from the source website and our files are therefore assumed to be the same, nothing to update)
+#### Task arguments
+None
+
 ### `file_compare`
-#### Description
 Calculate the MD5 hash values of two files to compare them. If they are equal, it will cause the sequence to exit early, but not report an error. Otherwise, it will continue.
 #### Task arguments
-- `FileA`: The path to the first file. Can be relative or absolute.
-- `FileB`: The path to the second file. Can be relative of absolute.
+- `FileA`: The path to the first file.
+- `FileB`: The path to the second file.
 
 
 
 ## Other tasks
 
 ### `shell_exec`
-#### Description
 Execute a command like you are in the cmd prompt. When the task returns, it will require an exit code of 0 to proceed.
 #### Task arguments
 - `Wd`: The word directory you want to run the command from.
 - `Cmd`: The command to execute.
+
+### `update_package_property`
+Update a property of a package, like a package's version. The old value is stored in the macro name `old_package_property_value`
+#### Task arguments
+- `PropertyName`: The name of the property to update.
+- `PropertyValue`: The value to update the property with.
+- `TargetPackageUID`: The target package to have the property updated on. By default, it is "this", meaning the package that is attached to this sequence. But you can update a property of any package (where that property exists).
+
+### `retrieve_package_property`
+Get a property value from a package, or an index of a property array of a package, and save it into a macro for later usage.
+#### Task arguments
+- `PropertyName`: The name of the property to update.
+- `TargetPackageUID`: The target package to have the property updated on. By default, it is "this", meaning the package that is attached to this sequence. But you can update a property of any package (where that property exists).
+- `MacroSaveName`: The name of the macro to contain the value. If the macro already exists, it will be overwritten.
+- `PropertyIndex`: If the property to update is an array, the index of the element to retrieve to put into the macro.
+
+### `macro_delete`
+Deletes a macro.
+#### Task arguments
+- `MacroName`: The name of the macro to delete.
+
+### `macro_create`
+Creates a macro. If the macro already exists, it will be overwritten.
+#### Task arguments
+- `MacroName`: The name of the macro to create.
