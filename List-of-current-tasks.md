@@ -91,17 +91,18 @@ Soon (tm)
 
 ### Notes
 - If for some reason you're trying to move a file across physical volumes, the `file_move` command *will not work!*. At that point, you must use a combination of the file_copy and file_delete tasks.
+- When arae argument has `path` in the name, it is implied that the folder path *and file name* are to be included into the argument.
 
 ### `file_copy`
 Copy a file from a source to a destination. It will preserve file metadata (access, last modified, etc.)
 #### Task arguments
 - `SourceFilePath`: The path to the source file.
-- `DestinationFilePath: The path to the destination file.
+- `DestinationFilePath`: The path to the destination file.
 
 ### `file_move` Move a file on a single volume. It will preserve the file metadata. Can also be used for renaming a file.
 #### Task arguments
 - `SourceFilePath`: The path to the source file.
-- `DestinationFilePath: The path to the destination file.
+- `DestinationFilePath`: The path to the destination file.
 
 ### `file_delete`
 Delete a file. Simple as that.
