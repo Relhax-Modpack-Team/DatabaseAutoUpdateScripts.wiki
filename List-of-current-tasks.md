@@ -64,7 +64,7 @@ Upload a new zip file of the package to which the sequence is designed for
 Download a file from a static URL
 #### Task arguments
 - `Url`: The url to download from
-- `DestinationPath`: The destination of where to download the file to. If the path to the file doesn't exist, then it will be created
+- `DestinationPath`: The destination of where to download the file to, *including the file name*. If the path to the file doesn't exist, then it will be created
 
 ### `download_html`
 Download the raw (non-script parsed) html page of the website, and get a download url from an HtmlPath search. Then downloads that file.
