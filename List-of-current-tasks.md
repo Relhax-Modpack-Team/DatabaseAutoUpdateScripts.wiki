@@ -114,12 +114,21 @@ Start a file comparison session. Any previous compare statistics will be over-wr
 None
 
 ### `compare_end`
-End a file comparison session. The application will list out all comparisons, their file paths and hashes, for sides an and b. It there are 0 comparisons, it will issue an error. If there are 0 _difference_ comparisons, it will stop the automation run at this task, but not report an error code (the files from the source website and our files are therefore assumed to be the same, nothing to update)
+End a file comparison session. The application will list out all comparisons, their file paths and hashes, for sides an and b. It there are 0 comparisons, it will issue an error.The comparison logic works like this:
+- If `file_noMatch_stop` > 1, then stop with the `file_noMatch_stop` exit code
+- If `file_match` > 1 && `file_noMatch_continue` == 0, then stop with the `file_match` exit code
+- Else, continue the sequence.
 #### Task arguments
 None
 
 ### `file_compare`
-Calculate the MD5 hash values of two files to compare them. If they are equal, it will cause the sequence to exit early, but not report an error. Otherwise, it will continue.
+Calculate the MD5 hash values of two files to compare them. If they are equal, the comparison is counted into the `file_match` total. If they are different, the comparison is counted into the `file_noMatch_continue` total.
+#### Task arguments
+- `FileA`: The path to the first file.
+- `FileB`: The path to the second file.
+
+### `file_compare_inverse`
+Calculate the MD5 hash values of two files to compare them. If they are equal, the comparison is counted into the `file_match` total. If they are different, the comparison is counted into the `file_noMatch_stop` total.
 #### Task arguments
 - `FileA`: The path to the first file.
 - `FileB`: The path to the second file.
