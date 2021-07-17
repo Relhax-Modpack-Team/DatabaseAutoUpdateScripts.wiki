@@ -91,7 +91,7 @@ Soon (tm)
 
 ### Notes
 - If for some reason you're trying to move a file across physical volumes, the `file_move` command *will not work!*. At that point, you must use a combination of the file_copy and file_delete tasks.
-- When arae argument has `path` in the name, it is implied that the folder path *and file name* are to be included into the argument.
+- When an argument has `path` in the name, it is implied that the folder path *and file name* are to be included into the argument, unless explicitly stated
 
 ### `file_copy`
 Copy a file from a source to a destination. It will preserve file metadata (access, last modified, etc.)
@@ -108,6 +108,18 @@ Copy a file from a source to a destination. It will preserve file metadata (acce
 Delete a file. Simple as that.
 #### Task arguments
 - `SourceFilePath`: The path to the file to delete.
+
+### `create_directory`
+Take a while guess at what this one does.
+#### Task arguments
+- `DirectoryPath`: The path to the directory to create. If parent directories don't exist to the full path, they will also be created.
+
+### `directory_search`
+Searches a directory and returned full file paths in the form of creating macros.
+- `Directorypath`: The path to the directory to search.
+- `SearchPath`: The search pattern to use. Supports some of the standard windows search syntax (wildcards).
+- `Recursive`: Flag to specify if to search in the top directory, or sub directories.
+- `MacroPrefix`: The prefix to use for when returning the file results. For example, if `MacroPrefix` is "file_results", then the first file result returned would be in file_result_0.
 
 ### `compare_start`
 Start a file comparison session. Any previous compare statistics will be over-written.
@@ -146,6 +158,49 @@ Deletes a macro.
 Creates a macro. If the macro already exists, it will be overwritten.
 #### Task arguments
 - `MacroName`: The name of the macro to create.
+
+### `macro_string_split_macro`
+Creates a macro by running a string split operation on an input string. See [this link](https://docs.microsoft.com/en-us/dotnet/api/system.string.split?view=netframework-4.8)
+#### Task arguments
+- `SplitCharacters`: The string to use to split the input string into an array of strings.
+- `Index`: The 0 based index into the array to get the desired split string.
+- `InputText`: The input string to operate on.
+
+### `macro_string_split_filename`
+See `macro_string_split_macro`. This one bases it on the name of a file. Does *not* include the directory path to the file.
+#### Task arguments
+
+
+### `macro_string_split_html`
+See `macro_string_split_macro`. This one used a webscrape to parse html from an htmlpath to get the string to operation on.
+#### Task arguments
+
+
+### `macro_string_split_browser`
+See `macro_string_split_macro`. This one uses a browser to parse html from an htmlpath to get the string to operate on.
+#### Task arguments
+
+
+### `macro_substring_macro`
+Creates a macro by running a substring operation on an input string. See [this link](https://docs.microsoft.com/en-us/dotnet/api/system.string.substring?view=netframework-4.8)
+#### Task arguments
+- `StartIndex`: The 0 based string start index into the desired string.
+- `Length`: Optional, How many character from `StartIndex` to capture into the output string. To use the entire desired string from the `StartIndex` (to make this argument optional), supply a `-1`
+- `InputText`: The input string to operate on.
+
+### `macro_substring_filename`
+See `macro_substring_macro`. This one bases it on the name of a file. Does *not* include the directory path to the file.
+#### Task arguments
+
+
+### `macro_substring_html`
+See `macro_substring_macro`. This one used a webscrape to parse html from an htmlpath to get the string to operation on.
+#### Task arguments
+
+
+### `macro_substring_browser`
+See `macro_substring_macro`. This one uses a browser to parse html from an htmlpath to get the string to operate on.
+#### Task arguments
 
 
 ## Import tasks
