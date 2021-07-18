@@ -169,17 +169,22 @@ Creates a macro by running a string split operation on an input string. See [thi
 ### `macro_string_split_filename`
 See `macro_string_split_macro`. This one bases it on the name of a file. Does *not* include the directory path to the file.
 #### Task arguments
-
+See `macro_string_split_macro` for previous arguments.
+- `FilePath`: The complete path to the file to get the *filename* from.
 
 ### `macro_string_split_html`
 See `macro_string_split_macro`. This one used a webscrape to parse html from an htmlpath to get the string to operation on.
 #### Task arguments
-
+See `macro_string_split_macro` for previous arguments.
+- `HtmlPath`: The htmlPath search to use in the downloaded webpage.
+- `Url`: The webpage to download.
 
 ### `macro_string_split_browser`
 See `macro_string_split_macro`. This one uses a browser to parse html from an htmlpath to get the string to operate on.
 #### Task arguments
-
+See `macro_string_split_html` for previous arguments.
+- `WaitTimeMs`: The amount of time, in milliseconds, to wait for each wait cycle.
+- `WaitCounts`: The number of wait cycles.
 
 ### `macro_substring_macro`
 Creates a macro by running a substring operation on an input string. See [this link](https://docs.microsoft.com/en-us/dotnet/api/system.string.substring?view=netframework-4.8)
@@ -191,17 +196,21 @@ Creates a macro by running a substring operation on an input string. See [this l
 ### `macro_substring_filename`
 See `macro_substring_macro`. This one bases it on the name of a file. Does *not* include the directory path to the file.
 #### Task arguments
-
+See `macro_string_split_macro` for previous arguments.
 
 ### `macro_substring_html`
 See `macro_substring_macro`. This one used a webscrape to parse html from an htmlpath to get the string to operation on.
 #### Task arguments
-
+See `macro_substring_macro` for previous arguments.
+- `HtmlPath`: The htmlPath search to use in the downloaded webpage.
+- `Url`: The webpage to download.
 
 ### `macro_substring_browser`
 See `macro_substring_macro`. This one uses a browser to parse html from an htmlpath to get the string to operate on.
 #### Task arguments
-
+See `macro_substring_html` for previous arguments.
+- `WaitTimeMs`: The amount of time, in milliseconds, to wait for each wait cycle.
+- `WaitCounts`: The number of wait cycles.
 
 ## Import tasks
 
