@@ -116,10 +116,20 @@ Take a while guess at what this one does.
 
 ### `directory_search`
 Searches a directory and returned full file paths in the form of creating macros.
-- `Directorypath`: The path to the directory to search.
+- `DirectoryPath`: The path to the directory to search.
 - `SearchPath`: The search pattern to use. Supports some of the standard windows search syntax (wildcards).
 - `Recursive`: Flag to specify if to search in the top directory, or sub directories.
 - `MacroPrefix`: The prefix to use for when returning the file results. For example, if `MacroPrefix` is "file_results", then the first file result returned would be in file_result_0.
+
+### `directory_copy`
+Copy a directory and all files that match the given pattern to their respective copied directories location.
+- `DirectoryPath`: The source directory to copy from.
+- `SearchPattern`: The search pattern to use when searching for files to copy. The default is `*` (all files).
+- `Recursive`: Toggle if to recursively search into sub-directories.
+
+### `directory_delete`
+Delete a directory and and sub-directories that are empty.
+- `DirectoryPath`: The directory to delete from.
 
 ### `compare_start`
 Start a file comparison session. Any previous compare statistics will be over-written.
