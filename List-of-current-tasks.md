@@ -87,7 +87,7 @@ Soon (tm)
 
 
 
-## File tasks
+## File and Directory tasks
 
 ### Notes
 - If for some reason you're trying to move a file across physical volumes, the `file_move` command *will not work!*. At that point, you must use a combination of the file_copy and file_delete tasks.
@@ -117,19 +117,22 @@ Take a while guess at what this one does.
 ### `directory_search`
 Searches a directory and returned full file paths in the form of creating macros.
 - `DirectoryPath`: The path to the directory to search.
-- `SearchPath`: The search pattern to use. Supports some of the standard windows search syntax (wildcards).
+- `SearchPattern`: The search pattern to use. Supports some of the standard windows search syntax (wildcards).
 - `Recursive`: Flag to specify if to search in the top directory, or sub directories.
 - `MacroPrefix`: The prefix to use for when returning the file results. For example, if `MacroPrefix` is "file_results", then the first file result returned would be in file_result_0.
 
 ### `directory_copy`
 Copy a directory and all files that match the given pattern to their respective copied directories location.
 - `DirectoryPath`: The source directory to copy from.
-- `SearchPattern`: The search pattern to use when searching for files to copy. The default is `*` (all files).
-- `Recursive`: Toggle if to recursively search into sub-directories.
+- `SearchPattern`: The search pattern to use. Supports some of the standard windows search syntax (wildcards).
+- `Recursive`: Flag to specify if to search in the top directory, or sub directories.
+- `DestinationPath`: The destination directory to copy to.
 
 ### `directory_delete`
 Delete a directory and and sub-directories that are empty.
 - `DirectoryPath`: The directory to delete from.
+- `SearchPattern`: The search pattern to use. Supports some of the standard windows search syntax (wildcards).
+- `Recursive`: Flag to specify if to search in the top directory, or sub directories.
 
 ### `compare_start`
 Start a file comparison session. Any previous compare statistics will be over-written.
