@@ -81,12 +81,6 @@ Use a web browser to navigate to a web page, allow all scripts to run to modify 
 
 
 
-## Zip file tasks
-
-Soon (tm)
-
-
-
 ## File and Directory tasks
 
 ### Notes
