@@ -7,12 +7,10 @@
 
 ### `load_database`
 Loads the database from a string path
-#### Task arguments
 - `CustomDatabasePath`: The location to the `database.xml` file. The other xml files are assumed to be in that same directory. The location can be relative or absolute.
 
 ### `save_database`
 Saves the database from a string path
-#### Task arguments
 - `CustomDatabasePath`: The location to save the database xml to. If the file(s) already exist, they will be over-written.
 
 
@@ -21,14 +19,12 @@ Saves the database from a string path
 
 ### `update_package_property`
 Update a property of a package, like a package's version. The old value is stored in the macro name `old_package_property_value`
-#### Task arguments
 - `PropertyName`: The name of the property to update.
 - `PropertyValue`: The value to update the property with.
 - `TargetPackageUID`: The target package to have the property updated on. By default, it is "this", meaning the package that is attached to this sequence. But you can update a property of any package (where that property exists).
 
 ### `retrieve_package_property`
 Get a property value from a package, or an index of a property array of a package, and save it into a macro for later usage.
-#### Task arguments
 - `PropertyName`: The name of the property to update.
 - `TargetPackageUID`: The target package to have the property updated on. By default, it is "this", meaning the package that is attached to this sequence. But you can update a property of any package (where that property exists).
 - `MacroSaveName`: The name of the macro to contain the value. If the macro already exists, it will be overwritten.
@@ -43,12 +39,10 @@ Get a property value from a package, or an index of a property array of a packag
 
 ### `package_download`
 Download the zip file of the package to which the sequence is designed for
-#### Task arguments
 - `FilePath`: The location to save the file to. If the *directory* to the location does not exist, it will be created. If the *file* already exists, it will be over-written
 
 ### `package_upload`
 Upload a new zip file of the package to which the sequence is designed for
-#### Task arguments
 - `FilePath`: The location to save the file to. If the *directory* to the location does not exist, it will be created. If the *file* already exists, it will be over-written
 - `ZipFileName`: The name of the zip file to use for the FTP location. If the file already exists, it will create a unique name for the file by adding to the end of the filename (filename_1.zip, filename_2.zip, etc.)
 
@@ -62,19 +56,16 @@ Upload a new zip file of the package to which the sequence is designed for
 
 ### `download_static`
 Download a file from a static URL
-#### Task arguments
 - `Url`: The url to download from
 - `DestinationPath`: The destination of where to download the file to, *including the file name*. If the path to the file doesn't exist, then it will be created
 
 ### `download_html`
 Download the raw (non-script parsed) html page of the website, and get a download url from an HtmlPath search. Then downloads that file.
-#### Task arguments
 - See `download_static` for previous args.
 - `HtmlPath`: The xpath-like search command for the html document. Note these can be tested/created in the HtmlPath tool.
 
 ### `download_browser`
 Use a web browser to navigate to a web page, allow all scripts to run to modify and parse html, then get a download url from an HtmlPath search. Then download that file.
-#### Task arguments
 - See `download_html` for previous args.
 - `WaitTimeMs`: This serves a dual purpose. First purose is to serve as a polling time to check if the document is loaded. The second purpose is to serve as a wait for after the document is loaded. This is because additional scripts may be loading after the page is initially loaded.
 - `WaitCounts`: Combined with `WaitTimeMs` to create a total wait time after document is initially loaded. total time ms = `WaitTimeMs` * `WaitCounts`
@@ -89,23 +80,19 @@ Use a web browser to navigate to a web page, allow all scripts to run to modify 
 
 ### `file_copy`
 Copy a file from a source to a destination. It will preserve file metadata (access, last modified, etc.)
-#### Task arguments
 - `SourceFilePath`: The path to the source file.
 - `DestinationFilePath`: The path to the destination file.
 
 ### `file_move` Move a file on a single volume. It will preserve the file metadata. Can also be used for renaming a file.
-#### Task arguments
 - `SourceFilePath`: The path to the source file.
 - `DestinationFilePath`: The path to the destination file.
 
 ### `file_delete`
 Delete a file. Simple as that.
-#### Task arguments
 - `SourceFilePath`: The path to the file to delete.
 
 ### `create_directory`
 Take a while guess at what this one does.
-#### Task arguments
 - `DirectoryPath`: The path to the directory to create. If parent directories don't exist to the full path, they will also be created.
 
 ### `directory_search`
@@ -130,7 +117,6 @@ Delete a directory and and sub-directories that are empty.
 
 ### `compare_start`
 Start a file comparison session. Any previous compare statistics will be over-written.
-#### Task arguments
 None
 
 ### `compare_end`
@@ -138,18 +124,15 @@ End a file comparison session. The application will list out all comparisons, th
 - If `file_noMatch_stop` > 1, then stop with the `file_noMatch_stop` exit code
 - If `file_match` > 1 && `file_noMatch_continue` == 0, then stop with the `file_match` exit code
 - Else, continue the sequence.
-#### Task arguments
 None
 
 ### `file_compare`
 Calculate the MD5 hash values of two files to compare them. If they are equal, the comparison is counted into the `file_match` total. If they are different, the comparison is counted into the `file_noMatch_continue` total.
-#### Task arguments
 - `FileA`: The path to the first file.
 - `FileB`: The path to the second file.
 
 ### `file_compare_inverse`
 Calculate the MD5 hash values of two files to compare them. If they are equal, the comparison is counted into the `file_match` total. If they are different, the comparison is counted into the `file_noMatch_stop` total.
-#### Task arguments
 - `FileA`: The path to the first file.
 - `FileB`: The path to the second file.
 
@@ -158,63 +141,53 @@ Calculate the MD5 hash values of two files to compare them. If they are equal, t
 ## Macro tasks
 ### `macro_delete`
 Deletes a macro.
-#### Task arguments
 - `MacroName`: The name of the macro to delete.
 
 ### `macro_create`
 Creates a macro. If the macro already exists, it will be overwritten.
-#### Task arguments
 - `MacroName`: The name of the macro to create.
 
 ### `macro_string_split_macro`
 Creates a macro by running a string split operation on an input string. See [this link](https://docs.microsoft.com/en-us/dotnet/api/system.string.split?view=netframework-4.8)
-#### Task arguments
 - `SplitCharacters`: The string to use to split the input string into an array of strings.
 - `Index`: The 0 based index into the array to get the desired split string.
 - `InputText`: The input string to operate on.
 
 ### `macro_string_split_filename`
 See `macro_string_split_macro`. This one bases it on the name of a file. Does *not* include the directory path to the file.
-#### Task arguments
 See `macro_string_split_macro` for previous arguments.
 - `FilePath`: The complete path to the file to get the *filename* from.
 
 ### `macro_string_split_html`
 See `macro_string_split_macro`. This one used a webscrape to parse html from an htmlpath to get the string to operation on.
-#### Task arguments
 See `macro_string_split_macro` for previous arguments.
 - `HtmlPath`: The htmlPath search to use in the downloaded webpage.
 - `Url`: The webpage to download.
 
 ### `macro_string_split_browser`
 See `macro_string_split_macro`. This one uses a browser to parse html from an htmlpath to get the string to operate on.
-#### Task arguments
 See `macro_string_split_html` for previous arguments.
 - `WaitTimeMs`: The amount of time, in milliseconds, to wait for each wait cycle.
 - `WaitCounts`: The number of wait cycles.
 
 ### `macro_substring_macro`
 Creates a macro by running a substring operation on an input string. See [this link](https://docs.microsoft.com/en-us/dotnet/api/system.string.substring?view=netframework-4.8)
-#### Task arguments
 - `StartIndex`: The 0 based string start index into the desired string.
 - `Length`: Optional, How many character from `StartIndex` to capture into the output string. To use the entire desired string from the `StartIndex` (to make this argument optional), supply a `-1`
 - `InputText`: The input string to operate on.
 
 ### `macro_substring_filename`
 See `macro_substring_macro`. This one bases it on the name of a file. Does *not* include the directory path to the file.
-#### Task arguments
 See `macro_string_split_macro` for previous arguments.
 
 ### `macro_substring_html`
 See `macro_substring_macro`. This one used a webscrape to parse html from an htmlpath to get the string to operation on.
-#### Task arguments
 See `macro_substring_macro` for previous arguments.
 - `HtmlPath`: The htmlPath search to use in the downloaded webpage.
 - `Url`: The webpage to download.
 
 ### `macro_substring_browser`
 See `macro_substring_macro`. This one uses a browser to parse html from an htmlpath to get the string to operate on.
-#### Task arguments
 See `macro_substring_html` for previous arguments.
 - `WaitTimeMs`: The amount of time, in milliseconds, to wait for each wait cycle.
 - `WaitCounts`: The number of wait cycles.
@@ -235,6 +208,5 @@ Import a set of macros from an xml document stored in this repository, using the
 
 ### `shell_exec`
 Execute a command like you are in the cmd prompt. When the task returns, it will require an exit code of 0 to proceed.
-#### Task arguments
 - `Wd`: The word directory you want to run the command from.
 - `Cmd`: The command to execute.
