@@ -18,7 +18,7 @@ Name                 | Column
 {level}              | When a selectable package, the level of the package in each category tree.
 {patchGroup}         | The patch ordering execution group of the package.
 {installGroup}       | The install ordering execution group of the package.
-{clientPath}         | The install path of the WoT client, including the "\WorldOfTanks.exe".
+{clientPath}         | The install path of the WoT client, *not* including the "\WorldOfTanks.exe".
 {clientVersion}      | The version of the WoT client as parsed from the database xml.
 {onlineFolderVersion}| The online FTP folder as parsed from the database xml.
 {author}             | The author value of the package.
