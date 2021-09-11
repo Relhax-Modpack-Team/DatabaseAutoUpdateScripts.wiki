@@ -83,7 +83,8 @@ Copy a file from a source to a destination. It will preserve file metadata (acce
 - `SourceFilePath`: The path to the source file.
 - `DestinationFilePath`: The path to the destination file.
 
-### `file_move` Move a file on a single volume. It will preserve the file metadata. Can also be used for renaming a file.
+### `file_move`
+Move a file on a single volume. It will preserve the file metadata. Can also be used for renaming a file.
 - `SourceFilePath`: The path to the source file.
 - `DestinationFilePath`: The path to the destination file.
 
@@ -135,6 +136,27 @@ Calculate the MD5 hash values of two files to compare them. If they are equal, t
 Calculate the MD5 hash values of two files to compare them. If they are equal, the comparison is counted into the `file_match` total. If they are different, the comparison is counted into the `file_noMatch_stop` total.
 - `FileA`: The path to the first file.
 - `FileB`: The path to the second file.
+
+### `directory_compare`
+Calculate the MD5 hash values of all files searched for in the directory. If the number of files or the names of the files between the folders is different, the process will fail. For each file, a match is counted for the `file_match` total, and a difference is counted for the `file_noMatch_continue` total.
+- `SearchPattern`: The file pattern to use when searching for files.
+- `Recursive`: Toggle if the search should recursively occur in subfolders.
+- `DirectoryComparePathA`: The first (usually the source) directory to use for comparison.
+- `DirectoryComparePathB`: The second (usually the modpack) directory to use for comparison.
+
+### `directory_compare_count`
+Calculate the MD5 hash values of all files searched for in the directory. If the number of files or the names of the files between the folders is different, the process will assume an update is needed. For each file, a match is counted for the `file_match` total, and a difference is counted for the `file_noMatch_continue` total.
+- `SearchPattern`: The file pattern to use when searching for files.
+- `Recursive`: Toggle if the search should recursively occur in subfolders.
+- `DirectoryComparePathA`: The first (usually the source) directory to use for comparison.
+- `DirectoryComparePathB`: The second (usually the modpack) directory to use for comparison.
+
+### `directory_compare_inverse`
+Calculate the MD5 hash values of all files searched for in the directory. If the number of files or the names of the files between the folders is different, the process will fail. For each file, a match is counted for the `file_match` total, and a difference is counted for the `file_noMatch_stop` total.
+- `SearchPattern`: The file pattern to use when searching for files.
+- `Recursive`: Toggle if the search should recursively occur in subfolders.
+- `DirectoryComparePathA`: The first (usually the source) directory to use for comparison.
+- `DirectoryComparePathB`: The second (usually the modpack) directory to use for comparison.
 
 
 
