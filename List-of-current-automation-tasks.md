@@ -1,4 +1,4 @@
-## Database parsing tasks
+## Database tasks
 
 ### Notes
 - By default, the automation runner will load and save the database using the location in `AutomationRunnerSettings` at the start and end of a run.
@@ -49,7 +49,7 @@ Upload a new zip file of the package to which the sequence is designed for
 ## Downloading tasks
 
 ### Notes
-- The `DownloadBrowserTask` uses the embedded internet explorer browser built into your OS. Depending on your OS version, it could be Microsoft Edge or Internet Explorer
+- The `DownloadBrowserTask` uses the embedded internet explorer browser built into your OS. Depending on your OS version, and the selected browser implementation, it could be Microsoft Edge or Internet Explorer.
 - The `DownloadBrowserTask` takes a while to run. If possible, try first with the `DownloadHtmlTask` and see if what you want to parse is located in there.
 
 ### `download_static`
@@ -70,11 +70,12 @@ Use a web browser to navigate to a web page, allow all scripts to run to modify 
 
 
 
-## File and Directory tasks
+## File tasks
 
 ### Notes
 - If for some reason you're trying to move a file across physical volumes, the `file_move` command *will not work!*. At that point, you must use a combination of the file_copy and file_delete tasks.
 - When an argument has `path` in the name, it is implied that the folder path *and file name* are to be included into the argument, unless explicitly stated
+- The tasks are limited to the windows standard 256 character path.
 
 ### `file_copy`
 Copy a file from a source to a destination. It will preserve file metadata (access, last modified, etc.)
@@ -89,6 +90,14 @@ Move a file on a single volume. It will preserve the file metadata. Can also be 
 ### `file_delete`
 Delete a file. Simple as that.
 - `SourceFilePath`: The path to the file to delete.
+
+## `file_exists`
+Ensures a given file exists.
+- `SourceFilePath`: The path to the file.
+
+
+
+## Directory tasks
 
 ### `create_directory`
 Take a while guess at what this one does.
@@ -108,11 +117,22 @@ Copy a directory and all files that match the given pattern to their respective 
 - `Recursive`: Flag to specify if to search in the top directory, or sub directories.
 - `DestinationPath`: The destination directory to copy to.
 
+### `directory_move`
+Move a directory and all files that match the given pattern to their respective moved directories location. Only works when moving files across the same drive (files can't be moved from `C:\` to `D:\`, for example. That would require the copy task).
+- `DirectoryPath`: The source directory to copy from.
+- `SearchPattern`: The search pattern to use. Supports some of the standard windows search syntax (wildcards).
+- `Recursive`: Flag to specify if to search in the top directory, or sub directories.
+- `DestinationPath`: The destination directory to copy to.
+
 ### `directory_delete`
 Delete a directory and and sub-directories that are empty.
 - `DirectoryPath`: The directory to delete from.
 - `SearchPattern`: The search pattern to use. Supports some of the standard windows search syntax (wildcards).
 - `Recursive`: Flag to specify if to search in the top directory, or sub directories.
+
+
+
+## Compare tasks
 
 ### `compare_start`
 Start a file comparison session. Any previous compare statistics will be over-written.
@@ -142,15 +162,15 @@ Calculate the MD5 hash values of all files searched for in the directory. If the
 - `DirectoryComparePathA`: The first (usually the source) directory to use for comparison.
 - `DirectoryComparePathB`: The second (usually the modpack) directory to use for comparison.
 
-### `directory_compare_count`
-Calculate the MD5 hash values of all files searched for in the directory. If the number of files or the names of the files between the folders is different, the process will assume an update is needed. For each file, a match is counted for the `file_match` total, and a difference is counted for the `file_noMatch_continue` total.
+### `directory_compare_inverse`
+Calculate the MD5 hash values of all files searched for in the directory. If the number of files or the names of the files between the folders is different, the process will fail. For each file, a match is counted for the `file_match` total, and a difference is counted for the `file_noMatch_stop` total.
 - `SearchPattern`: The file pattern to use when searching for files.
 - `Recursive`: Toggle if the search should recursively occur in subfolders.
 - `DirectoryComparePathA`: The first (usually the source) directory to use for comparison.
 - `DirectoryComparePathB`: The second (usually the modpack) directory to use for comparison.
 
-### `directory_compare_inverse`
-Calculate the MD5 hash values of all files searched for in the directory. If the number of files or the names of the files between the folders is different, the process will fail. For each file, a match is counted for the `file_match` total, and a difference is counted for the `file_noMatch_stop` total.
+### `directory_compare_count`
+Calculate the MD5 hash values of all files searched for in the directory. If the number of files or the names of the files between the folders is different, the process will assume an update is needed. For each file, a match is counted for the `file_match` total, and a difference is counted for the `file_noMatch_continue` total.
 - `SearchPattern`: The file pattern to use when searching for files.
 - `Recursive`: Toggle if the search should recursively occur in subfolders.
 - `DirectoryComparePathA`: The first (usually the source) directory to use for comparison.
@@ -159,13 +179,14 @@ Calculate the MD5 hash values of all files searched for in the directory. If the
 
 
 ## Macro tasks
-### `macro_delete`
-Deletes a macro.
-- `MacroName`: The name of the macro to delete.
 
 ### `macro_create`
 Creates a macro. If the macro already exists, it will be overwritten.
 - `MacroName`: The name of the macro to create.
+
+### `macro_delete`
+Deletes a macro.
+- `MacroName`: The name of the macro to delete.
 
 ### `macro_string_split_macro`
 Creates a macro by running a string split operation on an input string. See [this link](https://docs.microsoft.com/en-us/dotnet/api/system.string.split?view=netframework-4.8)
@@ -211,6 +232,11 @@ See `macro_substring_macro`. This one uses a browser to parse html from an htmlp
 See `macro_substring_html` for previous arguments.
 - `WaitTimeMs`: The amount of time, in milliseconds, to wait for each wait cycle.
 - `WaitCounts`: The number of wait cycles.
+
+### `macro_string_input_macro_json`
+Creates a macro by using a JsonPath search operation on a parsed json string.
+- `Jsonpath`: The Jsonpath search parameter.
+- `InputMacroName`: The name of the macro to look up and use for the json string.
 
 ## Import tasks
 
