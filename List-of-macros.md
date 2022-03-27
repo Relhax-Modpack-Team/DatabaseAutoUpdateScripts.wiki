@@ -27,3 +27,5 @@ Name                 | Column
 {relhaxTemp}         | The absolute path of the Relhax temporary directory.
 {workDirectory}      | The absolute path of the unique directory for working on this package. It is {relhaxTemp}\{packageName}.
 {automationRepoRoot} | The url to the automation repository, escaped with the branch specified from automation settings. `https://raw.githubusercontent.com/Relhax-Modpack-Team/DatabaseAutoUpdateScripts/{branch}/`
+
+NOTE: The application allows you to set 3 custom macros, each can have a unique name and value. These macros are also saved to the automation runner settings file.
