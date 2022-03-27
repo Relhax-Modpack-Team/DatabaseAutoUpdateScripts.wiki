@@ -1,5 +1,3 @@
-# Current Tasks
-
 ## Database parsing tasks
 
 ### Notes
