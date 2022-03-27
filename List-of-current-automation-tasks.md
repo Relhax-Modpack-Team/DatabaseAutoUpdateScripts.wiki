@@ -100,7 +100,7 @@ Ensures a given file exists.
 ## Directory tasks
 
 ### `create_directory`
-Take a while guess at what this one does.
+Take a guess at what this one does.
 - `DirectoryPath`: The path to the directory to create. If parent directories don't exist to the full path, they will also be created.
 
 ### `directory_search`
@@ -136,14 +136,12 @@ Delete a directory and and sub-directories that are empty.
 
 ### `compare_start`
 Start a file comparison session. Any previous compare statistics will be over-written.
-None
 
 ### `compare_end`
 End a file comparison session. The application will list out all comparisons, their file paths and hashes, for sides an and b. It there are 0 comparisons, it will issue an error.The comparison logic works like this:
 - If `file_noMatch_stop` > 1, then stop with the `file_noMatch_stop` exit code
 - If `file_match` > 1 && `file_noMatch_continue` == 0, then stop with the `file_match` exit code
 - Else, continue the sequence.
-None
 
 ### `file_compare`
 Calculate the MD5 hash values of two files to compare them. If they are equal, the comparison is counted into the `file_match` total. If they are different, the comparison is counted into the `file_noMatch_continue` total.
@@ -176,6 +174,56 @@ Calculate the MD5 hash values of all files searched for in the directory. If the
 - `DirectoryComparePathA`: The first (usually the source) directory to use for comparison.
 - `DirectoryComparePathB`: The second (usually the modpack) directory to use for comparison.
 
+
+
+# Browser session tasks
+
+### Notes
+- Browser session tasks allow cookies and other site data to be transferred between browser tasks to further emulate a human following links on a web page.
+- Browser session tasks on average take longer to run then their "download" counterparts.
+- Only one browser session can be running at a time.
+- Make sure that your request headers are set before you start browser operations.
+- Using a web debugging tool like Fiddler (classic) is highly recommended when things don't work.
+- There are 4 browser implementations to choose from:
+  - `WebClient`: Use a derived version of the `WebClient` class. Generic (older) client, no JavaScript.
+  - `HttpClient`: Use a derived version of the `HttpClient class. Generic (newer) client, no JavaScript
+  - `WebBrowser`: Use a wrapper interface of the `WebBrowser` class. IE/Trident engine (older), JavaScript.
+  - `WebView`: Use a derived version of the `WebView` class. EdgeHTML engine (old version), JavaScript. *Known to cause application crashes, only used when the IE engine won't work*.
+
+### `browser_session_start`
+Start a new browser session. Any previous sessions will be closed.
+- `Browser` The browser implementation to use for the browser session.
+
+### `compare_end`
+End a browser session.
+
+### `browser_session_set_header`
+Set a request header to use in all future HTTP requests of that session. If the header already exists, it will be overwritten.
+- `Name`: The name to the header to set.
+- `Value`: The value of the header to set.
+
+### `browser_session_remove_header`
+Remove a request header from all future HTTP requests of that session.
+- `Name`: The name to the header to set.
+
+### `browser_session_get_request`
+Sends an HTTP `GET` request to the given url and optionally uses an HtmlPath to search the response.
+- `ParseResult`: Control if the request should parse the result string as an HTML document.
+- `HtmlPath`: The xpath-like search command for the HTML document.
+- `WriteHtmlResult`: Control if the task should write the response string to disk as an HTML text document. The name of the file written is `<task_id>.html`
+
+### `browser_session_post_request`
+Sends an HTTP `POST` request to the given url and optionally uses an HtmlPath to search the response.
+- `ParseResult`: Control if the request should parse the result string as an HTML document.
+- `HtmlPath`: The xpath-like search command for the HTML document.
+- `WriteHtmlResult`: Control if the task should write the response string to disk as an HTML text document. The name of the file written is `<task_id>.html`
+- `ContentType`: The type of the `POST` content.
+- `PostData`: The post data to send in the request.
+
+### `browser_session_download_file`
+Downloads a web resource from the given url to a location on disk.
+- `DestinationPath`: The path, including the file name, of where to download the resource to. This *can* use the `last_download_filename` macro.
+- `Url`: The url to the resource to download.
 
 
 ## Macro tasks
